@@ -1,0 +1,162 @@
+{
+  "title": "Mon projet",
+  "zoom": 50,
+  "taskWidth": 251,
+  "view": "gantt",
+  "projects": [
+    {
+      "id": "2tke9wk",
+      "name": "Electricité",
+      "collapsed": false
+    },
+    {
+      "id": "zvevt7b",
+      "name": "Cuisine",
+      "collapsed": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "qt6twgl",
+      "name": "Retrait ancien blochets",
+      "start": "",
+      "end": "",
+      "projectId": "2tke9wk",
+      "deps": [],
+      "bw": 239,
+      "bh": 101,
+      "progress": 0,
+      "color": "#d6336c"
+    },
+    {
+      "id": "fb8tojh",
+      "name": "Plâtrage Blochets",
+      "start": "",
+      "end": "",
+      "projectId": "2tke9wk",
+      "deps": [],
+      "bw": 243,
+      "bh": 73,
+      "progress": 0,
+      "color": "#3b6fd4"
+    },
+    {
+      "id": "08hl0sz",
+      "name": "Tirage câbles",
+      "start": "",
+      "end": "",
+      "projectId": "2tke9wk",
+      "deps": [
+        "b8kad0l"
+      ],
+      "bw": 196,
+      "bh": 85,
+      "progress": 0,
+      "color": "#8e44ad"
+    },
+    {
+      "id": "b8kad0l",
+      "name": "Placement chemins de câbles",
+      "start": "",
+      "end": "",
+      "projectId": "2tke9wk",
+      "deps": [
+        "fb8tojh",
+        "sk6aono",
+        "q1a4iye"
+      ],
+      "bw": 251,
+      "bh": 85,
+      "progress": 0,
+      "color": "#d6336c"
+    },
+    {
+      "id": "sk6aono",
+      "name": "Trou Façade caméra",
+      "start": "2026-11-29",
+      "end": "",
+      "projectId": "2tke9wk",
+      "deps": [],
+      "bw": 249,
+      "bh": 125,
+      "progress": 0,
+      "color": "#2b8a3e"
+    },
+    {
+      "id": "q1a4iye",
+      "name": "Agrandissement trous façade",
+      "start": "2026-11-29",
+      "end": "",
+      "projectId": "2tke9wk",
+      "deps": [],
+      "bw": 248,
+      "bh": 127,
+      "progress": 0,
+      "color": "#1f6f5c"
+    },
+    {
+      "id": "r6lolvv",
+      "name": "Déplacement évacuation",
+      "start": "",
+      "end": "",
+      "projectId": "zvevt7b",
+      "deps": [],
+      "bw": 0,
+      "bh": 0,
+      "progress": 0,
+      "color": "#3b6fd4"
+    },
+    {
+      "id": "63mq6az",
+      "name": "Déplacement eau chaude et froide",
+      "start": "",
+      "end": "",
+      "projectId": "zvevt7b",
+      "deps": [],
+      "bw": 0,
+      "bh": 0,
+      "progress": 0,
+      "color": "#c9680a"
+    },
+    {
+      "id": "94ksilv",
+      "name": "Placement robinets d'arrêt",
+      "start": "",
+      "end": "",
+      "projectId": "zvevt7b",
+      "deps": [
+        "63mq6az"
+      ],
+      "bw": 0,
+      "bh": 0,
+      "progress": 0,
+      "color": "#8e44ad"
+    },
+    {
+      "id": "wm3e3am",
+      "name": "Carotter le trou de la hotte",
+      "start": "",
+      "end": "",
+      "projectId": "zvevt7b",
+      "deps": [],
+      "bw": 0,
+      "bh": 0,
+      "progress": 0,
+      "color": "#d6336c"
+    },
+    {
+      "id": "ru5ny56",
+      "name": "Installation du gainage de la hotte",
+      "start": "",
+      "end": "",
+      "projectId": "zvevt7b",
+      "deps": [
+        "wm3e3am"
+      ],
+      "bw": 0,
+      "bh": 0,
+      "progress": 0,
+      "color": "#2b8a3e"
+    }
+  ]
+}
