@@ -201,17 +201,59 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const okd=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
 const rng=t=>{if(!t.start&&!t.end)return null;const s=t.start?pd(t.start):pd(t.end),e=t.end?pd(t.end):s;return[Math.min(s,e),Math.max(s,e)]};
 const today=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/D);
-let MIN=0,editing=null,S=load();
-let curProj=S.projects[0].id;
+let MIN=0,editing=null,S=null;
+let curProj=null;
+
+async function initApp(){
+  // Essayer de charger data.json depuis GitHub Pages
+  try {
+    const res = await fetch('data.json?nocache=' + Date.now());
+    if(res.ok){
+      const remote = await res.json();
+      // Normaliser les données
+      if(remote && Array.isArray(remote.tasks)){
+        remote.tasks.forEach(t=>{if(!Array.isArray(t.deps))t.deps=t.dep?[t.dep]:[];delete t.dep});
+        if(!Array.isArray(remote.projects)||!remote.projects.length)remote.projects=[{id:"p0",name:"Projet principal",collapsed:false}];
+        remote.projects.forEach(p=>{if(typeof p.collapsed!=="boolean")p.collapsed=false});
+        remote.tasks.forEach(t=>{if(!remote.projects.find(p=>p.id===t.projectId))t.projectId=remote.projects[0].id});
+        S = remote;
+      }
+    }
+  } catch(e){}
+
+  // Fallback : localStorage puis seed()
+  if(!S) S = load();
+
+  curProj = S.projects[0].id;
+  $("#title").value = S.title || "Mon projet";
+  render();
+  goToday();
+}
 
 function seed(){
-  const t=(n,a,b,p,c)=>({id:uid(),name:n,start:fd(today+a),end:fd(today+b),progress:p,color:c,projectId:"p0"});
-  return{title:"Mon projet",zoom:28,projects:[{id:"p0",name:"Projet principal",collapsed:false}],tasks:[
-    t("Cadrage et objectifs",-4,0,100,"#1f6f5c"),
-    t("Conception",1,8,60,"#3b6fd4"),
-    t("Réalisation",6,20,25,"#c9680a"),
-    t("Tests et corrections",18,25,0,"#8e44ad"),
-    t("Livraison",26,28,0,"#d6336c")]};
+  return {
+    "title": "Mon projet",
+    "zoom": 50,
+    "taskWidth": 251,
+    "view": "gantt",
+    "projects": [
+      {"id": "2tke9wk", "name": "Electricité", "collapsed": false},
+      {"id": "zvevt7b", "name": "Cuisine", "collapsed": true}
+    ],
+    "tasks": [
+      {"id": "qt6twgl", "name": "Retrait ancien blochets", "start": "", "end": "", "projectId": "2tke9wk", "deps": [], "bw": 239, "bh": 101, "progress": 0, "color": "#d6336c"},
+      {"id": "fb8tojh", "name": "Plâtrage Blochets", "start": "", "end": "", "projectId": "2tke9wk", "deps": [], "bw": 243, "bh": 73, "progress": 0, "color": "#3b6fd4"},
+      {"id": "08hl0sz", "name": "Tirage câbles", "start": "", "end": "", "projectId": "2tke9wk", "deps": ["b8kad0l"], "bw": 196, "bh": 85, "progress": 0, "color": "#8e44ad"},
+      {"id": "b8kad0l", "name": "Placement chemins de câbles", "start": "", "end": "", "projectId": "2tke9wk", "deps": ["fb8tojh", "sk6aono", "q1a4iye"], "bw": 251, "bh": 85, "progress": 0, "color": "#d6336c"},
+      {"id": "sk6aono", "name": "Trou Façade caméra", "start": "2026-11-29", "end": "", "projectId": "2tke9wk", "deps": [], "bw": 249, "bh": 125, "progress": 0, "color": "#2b8a3e"},
+      {"id": "q1a4iye", "name": "Agrandissement trous façade", "start": "2026-11-29", "end": "", "projectId": "2tke9wk", "deps": [], "bw": 248, "bh": 127, "progress": 0, "color": "#1f6f5c"},
+      {"id": "r6lolvv", "name": "Déplacement évacuation", "start": "", "end": "", "projectId": "zvevt7b", "deps": [], "bw": 0, "bh": 0, "progress": 0, "color": "#3b6fd4"},
+      {"id": "63mq6az", "name": "Déplacement eau chaude et froide", "start": "", "end": "", "projectId": "zvevt7b", "deps": [], "bw": 0, "bh": 0, "progress": 0, "color": "#c9680a"},
+      {"id": "94ksilv", "name": "Placement robinets d'arrêt", "start": "", "end": "", "projectId": "zvevt7b", "deps": ["63mq6az"], "bw": 0, "bh": 0, "progress": 0, "color": "#8e44ad"},
+      {"id": "wm3e3am", "name": "Carotter le trou de la hotte", "start": "", "end": "", "projectId": "zvevt7b", "deps": [], "bw": 0, "bh": 0, "progress": 0, "color": "#d6336c"},
+      {"id": "ru5ny56", "name": "Installation du gainage de la hotte", "start": "", "end": "", "projectId": "zvevt7b", "deps": ["wm3e3am"], "bw": 0, "bh": 0, "progress": 0, "color": "#2b8a3e"}
+    ]
+  };
 }
 function load(){
   try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.tasks)){
@@ -664,8 +706,8 @@ $("#im").onclick=()=>{
   }catch(e){$("#er2").textContent="Ce texte n’est pas une sauvegarde valide."}
 };
 
-$("#title").value=S.title||"Mon projet";
-render();goToday();
+// initApp() est appelé ci-dessous
+initApp();
 </script>
 </body>
 </html>
